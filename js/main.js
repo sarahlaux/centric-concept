@@ -1,8 +1,8 @@
 /* Centric Fitness Club: shared script */
 
-/* [CONFIRM] Paste the trial booking link here once the booking software is chosen.
+/* PushPress trial booking link ($10, 7-day trial).
    Every "Try 7 days" / "Start your trial" button on the site uses it. */
-const BOOKING_URL = '#book';
+const BOOKING_URL = 'https://xerbz9x.pushpress.com/landing/plans/plan_3659175978c644';
 
 document.documentElement.classList.add('js');
 
@@ -12,11 +12,11 @@ document.querySelectorAll('[data-book]').forEach((a) => {
   if (/^https?:/.test(BOOKING_URL)) { a.target = '_blank'; a.rel = 'noopener'; }
 });
 
-/* [CONFIRM] Paste each membership plan's booking link here. */
+/* PushPress membership plan links */
 const PLAN_URLS = {
-  monthly: '#book',
-  'three-month': '#book',
-  annual: '#book',
+  monthly: 'https://xerbz9x.pushpress.com/landing/plans/plan_5d090a15b91f4c',
+  'three-month': 'https://xerbz9x.pushpress.com/landing/plans/plan_2db5b2399d4645',
+  annual: 'https://xerbz9x.pushpress.com/landing/plans/plan_ec015b3d70f842',
 };
 document.querySelectorAll('[data-plan]').forEach((a) => {
   const url = PLAN_URLS[a.dataset.plan] || BOOKING_URL;
@@ -164,4 +164,29 @@ if (contactForm) {
     status.textContent = 'Thanks! This is a preview, so the message wasn’t sent yet. For now, email mail@centricfitnessclub.com.';
     contactForm.reset();
   });
+}
+
+// Coaches slider: arrows scroll one card at a time
+const coachList = document.querySelector('[data-coaches]');
+if (coachList) {
+  const prev = document.querySelector('[data-coach-prev]');
+  const next = document.querySelector('[data-coach-next]');
+  const count = document.querySelector('[data-coach-count]');
+  const cards = [...coachList.children];
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : coachList.clientWidth);
+  const update = () => {
+    const first = Math.round(coachList.scrollLeft / step());
+    const visible = Math.max(1, Math.round(coachList.clientWidth / step()));
+    const last = Math.min(cards.length, first + visible);
+    prev.disabled = coachList.scrollLeft <= 2;
+    next.disabled = coachList.scrollLeft + coachList.clientWidth >= coachList.scrollWidth - 2;
+    count.textContent = first + 1 === last ? `${last} of ${cards.length}` : `${first + 1}–${last} of ${cards.length}`;
+    const nav = prev.parentElement;
+    nav.hidden = coachList.scrollWidth <= coachList.clientWidth + 2;
+  };
+  prev.addEventListener('click', () => coachList.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => coachList.scrollBy({ left: step() }));
+  coachList.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }

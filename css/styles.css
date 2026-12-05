@@ -19,7 +19,6 @@
 
   --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-accent: "Instrument Serif", Georgia, serif;
 
   --gutter: clamp(16px, 4vw, 48px);
   --max: 1240px;
@@ -207,8 +206,8 @@ body.menu-open .mobile-bar { display: none; }
   font-size: clamp(64px, 11vw, 156px); line-height: .9; letter-spacing: -.03em;
 }
 .hero__title em, .footer__title em {
-  font-family: var(--font-accent); font-style: italic; font-weight: 400;
-  letter-spacing: -.01em; color: var(--color-orange);
+  font-family: var(--font-display); font-style: italic; font-weight: 900; font-stretch: 75%;
+  text-transform: uppercase; letter-spacing: -.01em; color: var(--color-orange);
 }
 .hero__sub { margin-top: 22px; max-width: 34ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; color: rgba(255,255,255,.88); }
 .hero__actions { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
@@ -819,3 +818,86 @@ body.menu-open .mobile-bar { display: none; }
 }
 .contact__form input, .contact__form select { padding-top: 15px; padding-bottom: 15px; }
 .contact__form textarea { min-height: 110px; }
+
+/* Formula page: three phases */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-dark); }
+.trio .split__panel { justify-content: flex-start; padding-inline: clamp(24px, 3.4vw, 56px); }
+.trio .split__title { font-size: clamp(40px, 4.2vw, 64px); }
+.split__panel--orange { background: var(--color-orange); color: var(--color-black); }
+.split__panel--orange .eyebrow { color: var(--color-black); }
+.split__panel--orange p:not(.eyebrow) { color: var(--color-black); }
+.split__panel--orange .confirm { color: var(--color-black); border-color: var(--color-black); background: rgba(255,255,255,.3); }
+.trio__label { margin-top: 8px; font-size: 12px !important; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-orange) !important; }
+.trio__list { display: grid; gap: 14px; margin-top: -6px; }
+.trio__list li { position: relative; padding-left: 22px; color: rgba(255,255,255,.8); line-height: 1.55; }
+.trio__list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-orange); }
+.trio__list strong { color: var(--color-white); }
+.m-hero__title { text-wrap: balance; }
+@media (max-width: 1024px) { .trio { grid-template-columns: 1fr; } .trio .split__title { font-size: clamp(44px, 7vw, 72px); } }
+.m-hero__title--long { font-size: clamp(48px, 7.2vw, 108px); max-width: 14ch; }
+.m-hero__sub--wide { max-width: 58ch; }
+
+/* Homepage: method button under the class steps */
+.steps__more { margin-top: clamp(28px, 3.4vw, 44px); display: flex; justify-content: center; }
+@media (max-width: 720px) { .steps__more .btn { width: 100%; } }
+
+/* Schedule page: live PushPress calendar */
+.sched__embed { margin-top: 28px; border: 1px solid var(--line-light); border-radius: var(--radius-sm); overflow: hidden; background: var(--color-white); }
+.sched__embed iframe { display: block; width: 100%; height: 920px; border: 0; }
+.sched__fallback { margin-top: 14px; font-size: 14px; color: var(--muted-light); }
+.sched__fallback a { color: var(--color-orange-deep); font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 720px) { .sched__embed iframe { height: 760px; } }
+
+/* Hero: full-bleed, edge to edge and down to the bottom of the screen */
+.hero { padding: 0; }
+.hero__card {
+  border-radius: 0;
+  min-height: max(560px, calc(100svh - var(--header-h) - var(--promo-h, 40px)));
+}
+@media (max-width: 720px) {
+  .hero { padding: 0; }
+  .hero__card { border-radius: 0; min-height: max(520px, calc(100svh - var(--header-h) - var(--promo-h, 63px))); }
+}
+
+/* Formula phases: strength across the top, the two cardio phases side by side below */
+.trio { grid-template-columns: 1fr 1fr; }
+.trio__strength { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px clamp(40px, 6vw, 112px); align-items: end; }
+.trio__col { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.trio__strength .split__title { font-size: clamp(44px, 5.6vw, 84px); }
+.trio__strength .trio__label { margin-top: 0; }
+.trio__strength .trio__list { margin-top: 0; }
+@media (max-width: 860px) {
+  .trio { grid-template-columns: 1fr; }
+  .trio__strength { grid-template-columns: 1fr; }
+}
+
+/* About page: dark row and founder sign-off */
+.about-row--dark { background: var(--color-black); color: var(--color-white); }
+.about-row--dark .about-row__body p { color: rgba(255,255,255,.8); }
+.about-row--dark .about-row__body strong { color: var(--color-white); }
+.about-row__body strong { color: var(--color-black); font-weight: 600; }
+.about-row__sign { font-weight: 600; color: var(--color-black) !important; }
+.about-row .split__title { font-size: clamp(40px, 4.6vw, 68px); text-wrap: balance; }
+
+/* Coach details */
+.coach__creds { margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-orange); line-height: 1.5; }
+.coach__facts { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-dark); display: grid; gap: 10px; font-size: 14px; }
+.coach__facts dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.coach__facts dd { margin: 2px 0 0; color: rgba(255,255,255,.88); }
+
+/* Coaches slider: 3 across on desktop, 2 on tablet, 1 (with a peek) on phones */
+.coaches {
+  display: flex; gap: 16px; margin-bottom: 0;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.coaches::-webkit-scrollbar { display: none; }
+.coaches > .coach { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; min-width: 0; }
+.coach-nav { margin-top: 32px; }
+@media (max-width: 1024px) { .coaches > .coach { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 720px) {
+  .coaches { gap: 12px; }
+  .coaches > .coach { flex-basis: 86%; }
+}
+@media (prefers-reduced-motion: reduce) { .coaches { scroll-behavior: auto; } }
+.coach-nav[hidden] { display: none; }
