@@ -58,23 +58,25 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   reveals.forEach((el) => el.classList.add('is-in'));
 }
 
-// Sliding photo gallery: duplicate the slides once so the loop is seamless
+// Photo gallery: swipe, or use the arrows to step one photo at a time
 const track = document.querySelector('[data-gallery-track]');
 if (track) {
-  [...track.children].forEach((li) => {
-    const copy = li.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    copy.inert = true;
-    copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
-    track.appendChild(copy);
-  });
-  const gallery = track.closest('.gallery');
-  const toggle = document.querySelector('[data-gallery-toggle]');
-  toggle && toggle.addEventListener('click', () => {
-    const paused = gallery.classList.toggle('is-paused');
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.querySelector('[data-gallery-label]').textContent = paused ? 'Play' : 'Pause';
-  });
+  const prev = document.querySelector('[data-gallery-prev]');
+  const next = document.querySelector('[data-gallery-next]');
+  const count = document.querySelector('[data-gallery-count]');
+  const slides = [...track.children];
+  const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth);
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    const i = next.disabled ? slides.length - 1 : Math.min(slides.length - 1, Math.round(track.scrollLeft / step()));
+    count.textContent = `${i + 1} of ${slides.length}`;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step() }));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }
 
 // Smooth open/close for the FAQ drop-downs
@@ -189,4 +191,64 @@ if (coachList) {
   coachList.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   window.addEventListener('resize', update);
   update();
+}
+
+// Gallery lightbox: click a photo to see it full size, then step through all of them
+if (track) {
+  const slides = [...track.querySelectorAll('.slide img')];
+  const big = (img) => {
+    const set = (img.getAttribute('srcset') || '').split(',').map((s) => s.trim().split(/\s+/)[0]);
+    return set[set.length - 1] || img.src;
+  };
+  const box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.setAttribute('aria-label', 'Photo viewer');
+  box.innerHTML = `
+    <figure class="lightbox__figure"><img class="lightbox__img" alt=""></figure>
+    <button class="lightbox__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--prev rev-nav__btn" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--next rev-nav__btn" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <p class="lightbox__count" aria-live="polite"></p>`;
+  document.body.appendChild(box);
+  const view = box.querySelector('.lightbox__img');
+  const counter = box.querySelector('.lightbox__count');
+  let at = 0;
+  const show = (i) => {
+    at = (i + slides.length) % slides.length;
+    view.src = big(slides[at]);
+    view.alt = slides[at].alt;
+    counter.textContent = `${at + 1} of ${slides.length}`;
+    // preload the neighbours so stepping feels instant
+    [at - 1, at + 1].forEach((n) => { const im = new Image(); im.src = big(slides[(n + slides.length) % slides.length]); });
+  };
+  slides.forEach((img, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slide__open';
+    btn.setAttribute('aria-label', `View larger: ${img.alt}`);
+    btn.addEventListener('click', () => { show(i); box.showModal(); document.documentElement.classList.add('has-lightbox'); });
+    img.parentElement.appendChild(btn);
+  });
+  box.querySelector('.lightbox__close').addEventListener('click', () => box.close());
+  box.querySelector('.lightbox__nav--prev').addEventListener('click', () => show(at - 1));
+  box.querySelector('.lightbox__nav--next').addEventListener('click', () => show(at + 1));
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox__figure')) box.close(); });
+  box.addEventListener('close', () => {
+    document.documentElement.classList.remove('has-lightbox');
+    // leave the strip showing the photo they stopped on
+    const li = slides[at].closest('.slide');
+    track.scrollTo({ left: li.offsetLeft - slides[0].closest('.slide').offsetLeft });
+  });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+  });
+  let x0 = null;
+  box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
 }
