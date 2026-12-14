@@ -468,7 +468,7 @@ body.menu-open .mobile-bar { display: none; }
 
   .hero { padding-inline: 10px; }
   .hero__card { min-height: calc(100svh - var(--header-h) - 120px); min-height: max(520px, calc(100svh - var(--header-h) - 120px)); border-radius: 18px; }
-  .hero__img { object-position: 30% 50%; }
+  .hero__img { object-position: 58% 50%; }
   .hero__shade { background: linear-gradient(0deg, rgba(17,17,17,.84) 0%, rgba(17,17,17,.45) 45%, rgba(17,17,17,0) 75%); }
   .hero__content { padding: 22px 20px 26px; }
   .hero__actions { flex-direction: column; align-items: flex-start; }
@@ -871,6 +871,8 @@ body.menu-open .mobile-bar { display: none; }
 .about-row .split__title { font-size: clamp(40px, 4.6vw, 68px); text-wrap: balance; }
 
 /* Coach details */
+.coach__name:first-child { margin-top: 0; }
+.coach__card { padding-top: 22px; border-top: 2px solid var(--color-orange); }
 .coach__creds { margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-orange); line-height: 1.5; }
 .coach__facts { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-dark); display: grid; gap: 10px; font-size: 14px; }
 .coach__facts dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
@@ -923,3 +925,6 @@ html.has-lightbox { overflow: hidden; }
   .lightbox__nav--next { right: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .slide img { transition: none; } .slide:hover img { transform: none; } .lightbox[open] { animation: none; } }
+
+/* Hide on phones only */
+@media (max-width: 720px) { .hide-mobile { display: none !important; } }

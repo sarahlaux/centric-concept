@@ -153,18 +153,36 @@ if (revList) {
   setMode();
 }
 
-// Contact form: placeholder until a form service is connected [CONFIRM]
+// Contact form: sends through /api/contact (Vercel function using Resend)
 const contactForm = document.querySelector('[data-contact-form]');
 if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
+  const status = contactForm.querySelector('[data-contact-status]');
+  const btn = contactForm.querySelector('button[type="submit"]');
+  const fallback = 'Something went wrong and your message wasn’t sent. Please email mail@centricfitnessclub.com or call us.';
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const status = contactForm.querySelector('[data-contact-status]');
     if (!contactForm.checkValidity()) {
       status.textContent = 'Please add a valid email so we can get back to you.';
+      contactForm.querySelector('#c-email').focus();
       return;
     }
-    status.textContent = 'Thanks! This is a preview, so the message wasn’t sent yet. For now, email mail@centricfitnessclub.com.';
-    contactForm.reset();
+    const data = Object.fromEntries(new FormData(contactForm));
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const out = await r.json().catch(() => ({}));
+      if (r.ok && out.ok) {
+        status.textContent = 'Thanks! Your message was sent. We’ll get back to you soon.';
+        contactForm.reset();
+      } else {
+        status.textContent = out.error && r.status === 400 ? out.error : fallback;
+      }
+    } catch {
+      status.textContent = fallback;
+    } finally {
+      btn.disabled = false;
+    }
   });
 }
 

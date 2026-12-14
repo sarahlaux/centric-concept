@@ -104,8 +104,11 @@
         </select>
         <label class="visually-hidden" for="c-message">Additional comments or questions</label>
         <textarea id="c-message" name="message" rows="5" placeholder="Additional comments or questions"></textarea>
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="c-company">Company</label>
+          <input id="c-company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <div class="contact__submit-row">
-          <span class="confirm confirm--dark">CONFIRM form service</span>
           <button class="contact__submit" type="submit">Send message <span aria-hidden="true">→</span></button>
         </div>
         <p class="contact__status" data-contact-status role="status"></p>
