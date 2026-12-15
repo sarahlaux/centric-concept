@@ -928,3 +928,20 @@ html.has-lightbox { overflow: hidden; }
 
 /* Hide on phones only */
 @media (max-width: 720px) { .hide-mobile { display: none !important; } }
+
+/* About: founder story with race photo. The photo is shown no wider than
+   ~320px on desktop so the 614px source stays sharp on retina screens. */
+.story-photo { margin: 0; }
+.story-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+@media (min-width: 1100px) {
+  .about-row__inner--story { grid-template-columns: 1.25fr 1fr minmax(240px, 290px); gap: clamp(32px, 4vw, 64px); }
+  .about-row__inner--story .split__title { font-size: clamp(40px, 3.8vw, 60px); }
+}
+@media (min-width: 721px) and (max-width: 1099px) {
+  .about-row__inner--story { grid-template-columns: 1fr 1.2fr; }
+  .about-row__inner--story .story-photo { grid-column: 1; grid-row: 2; max-width: 320px; margin-top: -12px; }
+  .about-row__inner--story .about-row__body { grid-row: 1 / span 2; }
+}
+@media (max-width: 720px) {
+  .about-row__inner--story .story-photo { max-width: 340px; margin-top: 20px; }
+}
