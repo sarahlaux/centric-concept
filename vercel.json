@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    { "source": "/book-pp", "destination": "/schedule.html", "permanent": true },
+    { "source": "/book-pp/:path*", "destination": "/schedule.html", "permanent": true },
+    { "source": "/book", "destination": "/schedule.html", "permanent": true },
+    { "source": "/book-online", "destination": "/schedule.html", "permanent": true },
+    { "source": "/service-page/:path*", "destination": "/schedule.html", "permanent": true },
+    { "source": "/memberships", "destination": "/memberships.html", "permanent": true },
+    { "source": "/pricing-plans/:path*", "destination": "/memberships.html", "permanent": true },
+    { "source": "/the-team", "destination": "/about.html", "permanent": true },
+    { "source": "/community", "destination": "/about.html", "permanent": true },
+    { "source": "/centric-training", "destination": "/method.html", "permanent": true },
+    { "source": "/lets-start", "destination": "/contact.html", "permanent": true }
+  ]
+}
