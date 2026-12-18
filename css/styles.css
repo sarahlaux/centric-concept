@@ -463,7 +463,9 @@ body.menu-open .mobile-bar { display: none; }
 @media (max-width: 720px) {
   :root { --header-h: 64px; }
   body { font-size: 16px; }
-  .hero__trust { display: none; }
+  .hero__trust { margin-top: 18px; font-size: 13.5px; row-gap: 4px; }
+  .hero__sep { display: none; }
+  .hero__where { flex-basis: 100%; }
   .header__logo img { height: 20px; }
 
   .hero { padding-inline: 10px; }
@@ -889,8 +891,8 @@ body.menu-open .mobile-bar { display: none; }
 .coach-nav { margin-top: 32px; }
 @media (max-width: 1024px) { .coaches > .coach { flex-basis: calc((100% - 16px) / 2); } }
 @media (max-width: 720px) {
-  .coaches { gap: 12px; }
-  .coaches > .coach { flex-basis: 86%; }
+  .coaches { gap: 24px; }
+  .coaches > .coach { flex-basis: 100%; scroll-snap-stop: always; }
 }
 @media (prefers-reduced-motion: reduce) { .coaches { scroll-behavior: auto; } }
 .coach-nav[hidden] { display: none; }
