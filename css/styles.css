@@ -464,7 +464,7 @@ body.menu-open .mobile-bar { display: none; }
   :root { --header-h: 64px; }
   body { font-size: 16px; }
   .hero__trust { margin-top: 18px; font-size: 13.5px; row-gap: 4px; }
-  .hero__sep { display: none; }
+  .hero__sep, .hero__stars, .hero__rating { display: none; }
   .hero__where { flex-basis: 100%; }
   .header__logo img { height: 20px; }
 
